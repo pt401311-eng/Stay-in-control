@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1726">
+<meta name="description" content="A private, practical self-management tracker for urges, habits and personal progress.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>STAY IN CONTROL</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--surface:#111e30;--surface2:#192a40;--line:#2a3b52;--text:#f4f7fb;--muted:#9eafc4;--mint:#7be2b0;--amber:#f2c477;--red:#f07878;--shadow:0 18px 50px #0004}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3551 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:780px;margin:auto;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+header{padding:22px 2px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#9cf0c4,#45ad83);display:grid;place-items:center;color:#082018;font-weight:950;font-size:19px;box-shadow:0 5px 20px #55d59a33}
+.brand-name{font-weight:850;letter-spacing:1.5px;font-size:12px}.brand-sub{color:var(--muted);font-size:10px;letter-spacing:1px}
+.header-actions{display:flex;gap:7px}.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#142238;color:var(--text);font-size:16px}
+.hero{padding:19px 2px 17px}.eyebrow{color:var(--mint);font-size:10px;font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(29px,7vw,43px);line-height:1.02;letter-spacing:-1.8px;margin:8px 0}.hero p{margin:0;color:var(--muted);font-size:14px;max-width:480px}
+.panel{background:linear-gradient(150deg,#15243a,#101b2b);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h2{font-size:16px;margin:0;letter-spacing:-.2px}.subtle{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#1b2c43;border:1px solid #2b405b;border-radius:14px;padding:12px 10px;min-width:0}.stat-value{font-size:27px;line-height:1.1;font-weight:850;letter-spacing:-1px}.stat-label{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.25}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-top:15px}.track{height:7px;background:#263951;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#59c995,#a2f0c5);border-radius:20px;transition:width .25s}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:1px solid transparent;border-radius:12px;padding:13px 12px;font-weight:800;font-size:12px;letter-spacing:.2px;min-height:46px}.primary{background:var(--mint);color:#092017}.secondary{background:#20344e;color:#edf4fb;border-color:#344a66}.outline{background:transparent;border-color:#40536b;color:#d8e2ed}.warning{background:#5a4427;color:#fff0d3;border-color:#87673a}.danger{background:#562a34;color:#ffe5e5;border-color:#82404b}.full{width:100%;margin-top:9px}
+.field{width:100%;border:1px solid #354a64;background:#0b1727;color:var(--text);padding:12px;border-radius:11px;margin:6px 0 12px;outline:none}.field:focus{border-color:var(--mint);box-shadow:0 0 0 3px #7be2b022}
+label{display:block;font-size:11px;color:#c6d2e0;font-weight:700;margin-top:4px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:8px 11px;border:1px solid #3b506a;border-radius:30px;background:#1b2d44;color:#dce6f1;font-size:11px}.chip.selected{border-color:var(--mint);background:#1b4539;color:#caffdf}
+.event{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #293b51;font-size:12px}.event:last-child{border-bottom:0}.event-title{font-weight:750}.event-meta{text-align:right;color:var(--muted);font-size:10px;max-width:48%}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.kpi{background:#1b2c43;border-radius:13px;padding:12px}.kpi strong{display:block;font-size:20px}.kpi span{font-size:10px;color:var(--muted)}
+.quote-box{background:linear-gradient(140deg,#1b3048,#172337);border:1px solid #3a526e;border-radius:16px;padding:16px;margin-top:12px}.quote{font-size:19px;font-weight:850;line-height:1.25;letter-spacing:-.4px;margin:4px 0 12px}.step-list{padding-left:18px;color:#d5e0ec;font-size:12px}.step-list li{margin:8px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .chip{flex:1;text-align:center;min-width:60px}
+.hidden{display:none!important}.badge{font-size:10px;color:var(--mint);border:1px solid #32634f;padding:5px 8px;border-radius:30px;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0 10px}.nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 3px;border-radius:10px;font-size:10px}.nav button.active{background:#1b2e45;border-color:#344c67;color:var(--mint)}
+.section{scroll-margin-top:12px}.note{font-size:11px;color:var(--muted);line-height:1.5}.center{text-align:center}.lock-screen{position:fixed;inset:0;z-index:20;background:#08111e;display:grid;place-items:center;padding:20px}.lock-card{max-width:390px;width:100%;background:#142238;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.lock-card h2{margin:0 0 8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e9fff2;color:#0c2619;padding:11px 16px;border-radius:30px;font-size:12px;font-weight:800;z-index:30;box-shadow:var(--shadow)}
+footer{text-align:center;color:#8192a8;font-size:10px;line-height:1.6;padding:20px 8px}
+@media(max-width:390px){.app{padding-left:12px;padding-right:12px}.panel{padding:14px}.stat{padding:10px 7px}.stat-value{font-size:23px}.btn{font-size:11px;padding:12px 8px}}
+</style>
+</head>
+<body>
+<div id="lock" class="lock-screen hidden">
+ <div class="lock-card">
+  <div class="mark" style="margin-bottom:17px">S</div>
+  <h2>Welcome back.</h2><p class="subtle">Enter your PIN to unlock your private tracker.</p>
+  <input id="unlockPin" class="field" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN">
+  <button class="btn primary full" onclick="unlock()">UNLOCK</button>
+  <p id="lockError" class="note center"></p>
+ </div>
+</div>
+<div class="app" id="app">
+<header>
+ <div class="brand"><div class="mark">S</div><div><div class="brand-name">STAY IN CONTROL</div><div class="brand-sub">PERSONAL DISCIPLINE SYSTEM</div></div></div>
+ <div class="header-actions"><button class="icon-btn" title="Privacy and settings" onclick="go('settings')">⚙</button><button class="icon-btn" title="Lock app" onclick="lockNow()">⌑</button></div>
+</header>
+<section class="hero"><div class="eyebrow">CONTROL IS A PRACTICE</div><h1>Own the next<br>decision.</h1><p>Track patterns without shame. Interrupt automatic behaviour. Build deliberate control, one choice at a time.</p></section>
+
+<nav class="nav">
+ <button class="active" data-section="dashboard" onclick="go('dashboard')">OVERVIEW</button>
+ <button data-section="log" onclick="go('log')">QUICK LOG</button>
+ <button data-section="insights" onclick="go('insights')">INSIGHTS</button>
+ <button data-section="settings" onclick="go('settings')">SETTINGS</button>
+</nav>
+
+<section id="dashboard" class="section">
+ <div class="panel">
+  <div class="panel-head"><h2>This week</h2><span class="badge" id="weekRange">CURRENT WEEK</span></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-value" id="urgeCount">0</div><div class="stat-label">URGES LOGGED</div></div>
+   <div class="stat"><div class="stat-value" id="managedCount">0</div><div class="stat-label">URGES MANAGED</div></div>
+   <div class="stat"><div class="stat-value" id="mastCount">0</div><div class="stat-label">MASTURBATION</div></div>
+  </div>
+  <div class="progress-meta"><span>Managed urge records</span><strong id="controlRate">—</strong></div><div class="track"><div class="fill" id="controlBar"></div></div>
+  <p class="note">A personal trend indicator, not a clinical score. Log both urges and outcomes consistently.</p>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h2>Take action</h2><span class="subtle">One tap to record</span></div>
+  <div class="actions">
+   <button class="btn primary" onclick="setEvent('urge')">＋ URGE / AROUSAL</button>
+   <button class="btn secondary" onclick="setEvent('masturbation')">＋ MASTURBATION</button>
+   <button class="btn secondary" onclick="setEvent('porn')">＋ PORNOGRAPHY</button>
+   <button class="btn secondary" onclick="setEvent('managed')">✓ MANAGED URGE</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h2>When the urge feels strong</h2><span class="badge">RESET PROTOCOL</span></div>
+  <p class="note">Do not debate with the urge. Change the conditions around it.</p>
+  <button class="btn danger full" onclick="openReset()">START 10-MINUTE RESET</button>
+  <div id="resetBox" class="quote-box hidden">
+   <div class="eyebrow">DIRECT REMINDER</div><div id="motivation" class="quote"></div>
+   <ol class="step-list"><li>Put the phone down and stand up.</li><li>Leave the room or change your environment.</li><li>Walk briskly, stretch or do a short set of exercise.</li><li>Take ten slow breaths. Delay the decision for ten minutes.</li><li>Choose your next task. Record the trigger afterwards.</li></ol>
+   <button class="btn primary full" onclick="logManaged()">I MANAGED THE URGE</button>
+   <button class="btn outline full" onclick="closeReset()">CLOSE RESET</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h2>Recent activity</h2><button class="chip" onclick="go('insights')">VIEW ALL</button></div>
+  <div id="recent"><p class="note">No activity yet. Start with an honest log.</p></div>
+ </div>
+</section>
+
+<section id="log" class="section hidden">
+ <div class="panel">
+  <h2>Record an event</h2><p class="note">Choose what happened. Optional details help identify patterns over time.</p>
+  <label>Event type</label><div class="chips" id="eventTypes">
+   <button class="chip selected" data-type="urge" onclick="chooseType(this)">Urge / arousal</button><button class="chip" data-type="masturbation" onclick="chooseType(this)">Masturbation</button><button class="chip" data-type="porn" onclick="chooseType(this)">Pornography</button><button class="chip" data-type="managed" onclick="chooseType(this)">Managed urge</button>
+  </div>
+  <label for="intensity">Urge intensity · 1 to 10</label><input class="field" id="intensity" type="number" min="1" max="10" value="5">
+  <label>Possible trigger</label><div class="chips" id="triggers">
+   <button class="chip selected" data-trigger="Not sure" onclick="chooseTrigger(this)">Not sure</button><button class="chip" data-trigger="Boredom" onclick="chooseTrigger(this)">Boredom</button><button class="chip" data-trigger="Stress" onclick="chooseTrigger(this)">Stress</button><button class="chip" data-trigger="Loneliness" onclick="chooseTrigger(this)">Loneliness</button><button class="chip" data-trigger="Late-night phone use" onclick="chooseTrigger(this)">Late-night phone</button><button class="chip" data-trigger="Social media" onclick="chooseTrigger(this)">Social media</button><button class="chip" data-trigger="Sexual content" onclick="chooseTrigger(this)">Sexual content</button><button class="chip" data-trigger="Sleep difficulty" onclick="chooseTrigger(this)">Sleep difficulty</button><button class="chip" data-trigger="Other" onclick="chooseTrigger(this)">Other</button>
+  </div>
+  <label for="eventNote">Note · optional</label><textarea id="eventNote" class="field" rows="2" maxlength="180" placeholder="Context, what helped, or what you want to change"></textarea>
+  <button class="btn primary full" onclick="saveEvent()">SAVE ENTRY</button>
+ </div>
+ <div class="panel"><h2>Remember</h2><p class="note">Arousal is a normal human response. Your goal is to make intentional choices—not to punish yourself for having urges.</p></div>
+</section>
+
+<section id="insights" class="section hidden">
+ <div class="panel"><div class="panel-head"><h2>30-day review</h2><span class="badge">ROLLING WINDOW</span></div>
+  <div class="kpi-grid">
+   <div class="kpi"><strong id="mUrges">0</strong><span>URGES LOGGED</span></div><div class="kpi"><strong id="mMast">0</strong><span>MASTURBATION LOGS</span></div><div class="kpi"><strong id="mPorn">0</strong><span>PORNOGRAPHY LOGS</span></div><div class="kpi"><strong id="mManaged">0</strong><span>MANAGED URGES</span></div>
+  </div>
+ </div>
+ <div class="panel"><h2>Common triggers</h2><div id="triggerStats" class="note">Not enough data yet. Record triggers to see patterns.</div></div>
+ <div class="panel"><h2>Weekly target</h2><p class="note">Set a realistic personal frequency target. This is a planning tool, not a judgement.</p>
+  <label for="weeklyTarget">Maximum masturbation entries per week</label><input class="field" id="weeklyTarget" type="number" min="0" max="30" value="3">
+  <div class="progress-meta"><span>This week</span><strong id="targetText">0 / 3</strong></div><div class="track"><div class="fill" id="targetBar"></div></div><button class="btn secondary full" onclick="saveTarget()">SAVE TARGET</button>
+ </div>
+ <div class="panel"><div class="panel-head"><h2>Full history</h2><button class="chip" onclick="exportCSV()">EXPORT CSV</button></div><div id="history"><p class="note">No entries yet.</p></div></div>
+</section>
+
+<section id="settings" class="section hidden">
+ <div class="panel"><h2>Privacy & security</h2><p class="note">Set a local PIN to prevent casual access on this device. This prototype stores records in this browser; PIN protection is a convenience lock, not strong encryption.</p>
+  <div id="pinStatus" class="badge">PIN NOT SET</div>
+  <label for="newPin">Set or change PIN · 4–8 digits</label><input class="field" id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN">
+  <button class="btn secondary full" onclick="setPin()">SAVE PIN</button>
+  <button class="btn outline full" onclick="removePin()">REMOVE PIN</button>
+  <button class="btn outline full" onclick="lockNow()">LOCK NOW</button>
+ </div>
+ <div class="panel"><h2>Daily check-in reminder</h2><p class="note">Choose a time for a reminder while this app is open. Browser background scheduling varies by Android version and battery settings.</p>
+  <label for="reminderTime">Reminder time</label><input id="reminderTime" class="field" type="time" value="21:00">
+  <button class="btn secondary full" onclick="enableReminder()">ENABLE REMINDER</button>
+  <button class="btn outline full" onclick="disableReminder()">DISABLE REMINDER</button>
+  <p id="reminderStatus" class="note">No reminder configured.</p>
+ </div>
+ <div class="panel"><h2>Data management</h2><button class="btn secondary full" onclick="exportCSV()">EXPORT ALL DATA (CSV)</button><button class="btn danger full" onclick="clearAll()">DELETE ALL LOCAL DATA</button><p class="note">Export a backup before clearing. Uninstalling the app or clearing browser storage may erase records.</p></div>
+ <div class="panel"><h2>About</h2><p class="note">Stay in Control is a personal habit-awareness and self-management tool. It does not diagnose or treat compulsive behaviour. If the behaviour causes significant distress or disrupts daily life, consider speaking with a qualified mental-health professional.</p><p class="note">Version 3.0 · Offline-capable progressive web app.</p></div>
+</section>
+<footer>PRIVATE BY DESIGN · DATA STAYS IN THIS BROWSER<br>Progress is consistency, awareness and intentional choice—not perfection.</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const DATA_KEY='sic_pro_events', PIN_KEY='sic_pro_pin', TARGET_KEY='sic_pro_target', REM_KEY='sic_pro_reminder';
+let selectedType='urge',selectedTrigger='Not sure',reminderTimer=null;
+const $=id=>document.getElementById(id);
+function getData(){try{return JSON.parse(localStorage.getItem(DATA_KEY)||'[]')}catch(e){return []}}
+function putData(a){localStorage.setItem(DATA_KEY,JSON.stringify(a))}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id));if(id==='insights'||id==='dashboard')render()}
+function setEvent(type){selectedType=type;document.querySelectorAll('#eventTypes .chip').forEach(b=>b.classList.toggle('selected',b.dataset.type===type));go('log')}
+function chooseType(b){selectedType=b.dataset.type;document.querySelectorAll('#eventTypes .chip').forEach(x=>x.classList.toggle('selected',x===b))}
+function chooseTrigger(b){selectedTrigger=b.dataset.trigger;document.querySelectorAll('#triggers .chip').forEach(x=>x.classList.toggle('selected',x===b))}
+function saveEvent(){let intensity=Math.max(1,Math.min(10,Number($('intensity').value)||5));let a=getData();a.unshift({type:selectedType,trigger:selectedTrigger,intensity,note:$('eventNote').value.trim(),at:new Date().toISOString()});putData(a);$('eventNote').value='';toast('Entry saved');go('dashboard')}
+function logManaged(){selectedType='managed';selectedTrigger='Used reset protocol';$('intensity').value=5;$('eventNote').value='Managed using 10-minute reset';saveEvent();closeReset()}
+const messages=[
+'Stand up. Change the situation. Stop treating an impulse like an order.',
+'You want control? Demonstrate it in the next ten minutes. Get moving.',
+'No bargaining with the trigger. Put the phone away and take command.',
+'A tough moment is not a command. Breathe, move, and choose deliberately.',
+'Stop repeating the same excuse. Interrupt the pattern now.',
+'You do not need perfect motivation. You need one disciplined action. Start.'
+];
+function openReset(){$('motivation').textContent='“'+messages[Math.floor(Math.random()*messages.length)]+'”';$('resetBox').classList.remove('hidden')}
+function closeReset(){$('resetBox').classList.add('hidden')}
+function startWeek(d=new Date()){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+function count(a,t){return a.filter(x=>x.type===t).length}
+function render(){let a=getData(),week=a.filter(x=>new Date(x.at)>=startWeek()),month=a.filter(x=>Date.now()-new Date(x.at).getTime()<30*86400000);let urges=count(week,'urge'),managed=count(week,'managed'),mast=count(week,'masturbation');$('urgeCount').textContent=urges;$('managedCount').textContent=managed;$('mastCount').textContent=mast;let rate=urges+managed?Math.round(managed/(urges+managed)*100):0;$('controlRate').textContent=urges+managed?rate+'%':'—';$('controlBar').style.width=rate+'%';
+ $('weekRange').textContent='WEEK OF '+startWeek().toLocaleDateString(undefined,{day:'numeric',month:'short'});$('mUrges').textContent=count(month,'urge');$('mMast').textContent=count(month,'masturbation');$('mPorn').textContent=count(month,'porn');$('mManaged').textContent=count(month,'managed');
+ let tr={};month.filter(x=>x.type==='urge'&&x.trigger&&x.trigger!=='Not sure').forEach(x=>tr[x.trigger]=(tr[x.trigger]||0)+1);let sorted=Object.entries(tr).sort((x,y)=>y[1]-x[1]);$('triggerStats').innerHTML=sorted.length?sorted.slice(0,5).map(([k,v])=>`<div class="progress-meta"><span>${escapeHTML(k)}</span><strong>${v}</strong></div>`).join(''):'Not enough data yet. Record triggers to see patterns.';
+ let target=Number(localStorage.getItem(TARGET_KEY)??3);$('weeklyTarget').value=target;$('targetText').textContent=mast+' / '+target;$('targetBar').style.width=(target?Math.min(100,mast/target*100):(mast?100:0))+'%';
+ const renderList=(arr,limit)=>arr.slice(0,limit).map(x=>`<div class="event"><div><div class="event-title">${eventName(x.type)}</div><div class="subtle">${escapeHTML(x.trigger||'No trigger selected')}</div></div><div class="event-meta">${new Date(x.at).toLocaleString()}<br>Intensity ${x.intensity||'—'}/10</div></div>`).join('')||'<p class="note">No entries yet.</p>';
+ $('recent').innerHTML=renderList(a,4);$('history').innerHTML=renderList(a,100);
+ $('pinStatus').textContent=localStorage.getItem(PIN_KEY)?'PIN ENABLED':'PIN NOT SET';}
+function eventName(t){return ({urge:'Urge / arousal',masturbation:'Masturbation',porn:'Pornography',managed:'Urge managed'})[t]||t}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveTarget(){let v=Math.max(0,Math.min(30,Number($('weeklyTarget').value)||0));localStorage.setItem(TARGET_KEY,v);render();toast('Weekly target updated')}
+function exportCSV(){let a=getData();if(!a.length){toast('No data to export');return}let q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';let rows=[['event','date','trigger','intensity','note'].join(','),...a.map(x=>[x.type,x.at,x.trigger,x.intensity,x.note].map(q).join(','))];let blob=new Blob([rows.join('\n')],{type:'text/csv'}),url=URL.createObjectURL(blob),el=document.createElement('a');el.href=url;el.download='stay-in-control-backup.csv';el.click();URL.revokeObjectURL(url)}
+function clearAll(){if(confirm('Permanently delete all records and local settings? Export a backup first if needed.')){[DATA_KEY,TARGET_KEY,REM_KEY,PIN_KEY].forEach(k=>localStorage.removeItem(k));render();toast('Local data cleared')}}
+function setPin(){let p=$('newPin').value;if(!/^\d{4,8}$/.test(p)){toast('PIN must be 4–8 digits');return}localStorage.setItem(PIN_KEY,p);$('newPin').value='';render();toast('PIN saved')}
+function removePin(){if(!localStorage.getItem(PIN_KEY)){toast('No PIN is set');return}if(confirm('Remove the app PIN?')){localStorage.removeItem(PIN_KEY);render();toast('PIN removed')}}
+function lockNow(){if(!localStorage.getItem(PIN_KEY)){toast('Set a PIN in Settings first');go('settings');return}$('lock').classList.remove('hidden');$('unlockPin').value='';$('lockError').textContent=''}
+function unlock(){if($('unlockPin').value===localStorage.getItem(PIN_KEY)){$('lock').classList.add('hidden');$('lockError').textContent=''}else{$('lockError').textContent='Incorrect PIN. Try again.'}}
+function enableReminder(){if(!('Notification'in window)){toast('Notifications are not supported in this browser');return}Notification.requestPermission().then(p=>{if(p!=='granted'){toast('Notification permission not granted');return}let time=$('reminderTime').value||'21:00';localStorage.setItem(REM_KEY,time);$('reminderStatus').textContent='Daily check-in set for '+time+' while this app is open.';scheduleReminder();toast('Reminder enabled')})}
+function scheduleReminder(){if(reminderTimer)clearTimeout(reminderTimer);let time=localStorage.getItem(REM_KEY);if(!time||Notification.permission!=='granted')return;let [h,m]=time.split(':').map(Number),now=new Date(),next=new Date();next.setHours(h,m,0,0);if(next<=now)next.setDate(next.getDate()+1);reminderTimer=setTimeout(()=>{new Notification('Stay in Control',{body:'Take a moment to review your choices and plan your next step.'});scheduleReminder()},next-now)}
+function disableReminder(){localStorage.removeItem(REM_KEY);if(reminderTimer)clearTimeout(reminderTimer);$('reminderStatus').textContent='No reminder configured.';toast('Reminder disabled')}
+if(localStorage.getItem(PIN_KEY)){$('lock').classList.remove('hidden')}
+let savedReminder=localStorage.getItem(REM_KEY);if(savedReminder){$('reminderTime').value=savedReminder;$('reminderStatus').textContent='Daily check-in set for '+savedReminder+' while this app is open.';if(Notification.permission==='granted')scheduleReminder()}
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+render();
+</script>
+</body></html>
